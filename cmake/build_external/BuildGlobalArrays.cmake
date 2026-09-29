@@ -8,10 +8,8 @@ enable_language(Fortran)
 
 include(${CMAKE_CURRENT_LIST_DIR}/dep_versions.cmake)
 
-    is_valid_and_true(GA_RUNTIME __set)
-    if (NOT __set)
-        message(STATUS "ARMCI network not set, defaulting to MPI_PROGRESS_RANK")
-        set(GA_RUNTIME MPI_PROGRESS_RANK)
+    if(NOT GA_RUNTIME MATCHES "^(MPI_PROGRESS_RANK|MPI_RMA)$")
+      message(FATAL_ERROR "Invalid GA_RUNTIME '${GA_RUNTIME}': must be MPI_PROGRESS_RANK or MPI_RMA")
     endif()
 
     is_valid_and_true(GA_URL __set)
